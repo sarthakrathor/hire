@@ -19,6 +19,10 @@ begin
 end $$;
 \i supabase/phase3a/core.sql
 \i supabase/phase3a/check.sql
+create role anon;
+create role authenticated;
+create publication supabase_realtime;
+\i supabase/phase3a/observe.sql
 \i /tmp/hire-pilot.sql
 do $$
 begin
@@ -27,6 +31,8 @@ begin
     perform hire_pilot.collect();
     assert (exists(select from hire_pilot.active)) = (i<4 or i>=8);
   end loop;
+  assert (select count(*)=4 from public.hire_phase3a_signal);
+  assert not has_table_privilege('anon','public.hire_phase3a_signal','INSERT');
   assert (select count(*)=10 from hire_pilot.requests);
   assert (select count(*)=4 from hire_pilot.events);
   assert (select count(*)=5 from hire_pilot.requests where http_status=304);
