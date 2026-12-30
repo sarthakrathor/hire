@@ -37,7 +37,9 @@ begin
   rid := net.http_get(
     url := 'https://' || config.ref || '.supabase.co/functions/v1/hire-phase3a',
     params := jsonb_build_object('step',n),
-    headers := jsonb_build_object('x-region','ap-south-1','if-none-match',coalesce(tag,'"initial"')),
+    headers := jsonb_build_object(
+      'authorization','Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name='hire_phase3a_anon'),
+      'x-region','ap-south-1','if-none-match',coalesce(tag,'"initial"')),
     timeout_milliseconds := 15000
   );
   insert into hire_pilot.requests(step,request_id,sent_at) values (n,rid,clock_timestamp());
