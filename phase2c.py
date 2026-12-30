@@ -68,12 +68,16 @@ def inspect_text(record, text):
     record["evidence"] = [line[:185] for line in lines if re.search(pattern, line, re.I)][:10]
     if record["source"] == "IIT Delhi":
         # Keep the role table separate from general application instructions.
+        if re.search(r"advertisement is hereby withdrawn|treated as cancelled", text, re.I):
+            record["withdrawn"] = True
+            record["evidence"] = ["Withdrawal found in attached notice"]
+            return
         start = next((i for i, line in enumerate(lines) if re.search(
-            r"post\s*\(s|consolidated (pay|fellow)|qualifications|fellowship /", line, re.I)), 10)
-        excerpt = lines[max(0, start-1):start+13]
+            r"post\s*\(s|qualifications|pay[- ]slab|fellowship /", line, re.I)), 10)
+        excerpt = lines[max(0, start-1):start+19]
         record["evidence"] = excerpt
         for line in excerpt:
-            role = match(r"\b((?:(?:sr|jr|senior|junior)\.?\s+)?(?:project\s+)?(?:scientist|research fellow|research associate|project assistant|project attendant|project engineer|project consultant|project manager|project associate|project scientist|JRF|SRF))\b", line)
+            role = match(r"\b((?:(?:sr|jr|senior|junior)\.?\s+)?(?:project\s+)?(?:research manager|project coordinator|scientist|research fellow|research associate|project assistant|project attendant|project engineer|project consultant|project manager|project associate|project scientist|JRF|SRF))\b", line)
             if role and re.search(r"\d", line):
                 record["title"] = role
                 record["vacancies"] = match(r"\(\s*(\d{1,2})\s*\)", line)
@@ -175,6 +179,9 @@ def main():
             extract(r)
         except Exception as exc:
             r["errors"].append(str(exc)[:100])
+        snippet = " ".join(r["evidence"])
+        if r.get("ocr_first_page"):
+            r["pay_start_candidate"] = match(r"Rs[.,]?\s*(\d{1,3}(?:,\d{2})?,\d{3})", snippet)
         r["deadline_match"] = r["deadline"] == r["reference_deadline"]
         time.sleep(0.5)
         return r
