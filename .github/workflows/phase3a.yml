@@ -1,0 +1,38 @@
+name: Phase 3A synthetic checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['supabase/phase3a/*.sql', 'supabase/functions/hire-phase3a/**', '.github/workflows/phase3a.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check PostgreSQL transitions using mock extensions
+        run: |
+          sudo systemctl start postgresql
+          sed 's/PROJECT_REF/abcdefghijklmnopqrst/g' supabase/phase3a/pilot.sql > /tmp/hire-pilot.sql
+          sudo -u postgres createuser --superuser "$USER"
+          psql -d postgres -v ON_ERROR_STOP=1 -f supabase/phase3a/mock.sql
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Exercise real Deno HTTP responses on the runner
+        run: |
+          file=supabase/functions/hire-phase3a/index.ts
+          deno check "$file"
+          deno run --allow-net --allow-env "$file" &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          url=http://localhost:8000/
+          curl --retry 5 --retry-connrefused -fsS "$url?step=1" | grep '"revision":1'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'If-None-Match: "1"' "$url?step=2")" = 304
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url?step=3")" = 503
+          curl -fsS "$url?step=4" | grep withdrawn
