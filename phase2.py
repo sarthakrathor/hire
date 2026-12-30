@@ -27,7 +27,7 @@ async def render(browser, url):
         response = await page.goto(url, wait_until="domcontentloaded", timeout=35000)
         try:
             await page.wait_for_function(
-                r"() => /202[67]/.test(document.body.innerText)", timeout=16000)
+                r"() => document.body.innerText.includes('IITD-IRD-') || document.body.innerText.includes('End Date') || document.body.innerText.includes('Last Date')", timeout=16000)
         except BrowserTimeout:
             pass
         return response.status, page.url, await page.content()
@@ -52,6 +52,8 @@ async def collect(name, browser, client):
         index = next((i for i, s in enumerate(lines) if marker.lower() in s.lower()), 0)
         lines = lines[max(0, index - 2):]
     output = [f"## {name} HTTP {status} in {time.monotonic()-start:.1f}s"]
+    if name == "IIT Delhi":
+        output.append("ROWS " + str(len(soup.select("tbody tr"))))
     seen = set()
     for link in soup.select("a[href]"):
         href = urljoin(url, link["href"])
@@ -65,7 +67,21 @@ async def collect(name, browser, client):
         if len(seen) >= 14:
             break
     text = " | ".join(" ".join(line.split()) for line in lines)
-    output.append("TEXT " + text[:4800])
+    output.append("TEXT " + text[:(12000 if name == "IIT Delhi" else 3800)])
+    if name in ("IBPS", "RBI", "NTPC", "C-DAC"):
+        candidates = sorted(link for link in seen if re.search(
+            r"^https://(ibpsreg\.ibps\.in/|opportunities\.rbi\.org\.in/Scripts/bs_viewcontent.aspx|careers\.ntpc\.co\.in/|careers\.cdac\.in)", link))
+        if name == "RBI":
+            candidates = candidates[-3:]
+        for target in candidates:
+            try:
+                detail = await client.get(target, timeout=6)
+                body = BeautifulSoup(detail.text, "html.parser")
+                words = " ".join(body.get_text(" ", strip=True).split())
+                dates = re.findall(r".{0,65}(?:2027|[./-]27\b|2026).{0,30}", words)
+                output.append(f"DETAIL {target} {detail.status_code} {words[:85]} {dates[:10]}")
+            except httpx.HTTPError as error:
+                output.append(f"DETAIL {target} {type(error).__name__}")
     if name == "CSIR":
         output.append("TAIL " + text[-1800:])
     return "\n".join(output)
