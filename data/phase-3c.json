@@ -1,0 +1,226 @@
+{
+  "review_date": "2026-12-30",
+  "scope": "See docs/phase-3c.md for the nine channels. Null means unverified. IBPS is the distributor in the earlier sample, not an additional hiring organization.",
+  "sources": [
+    {
+      "name": "ISRO",
+      "listing_url": "https://www.isro.gov.in/ViewAllOpportunities.html",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/Issue-No-48.pdf#page=17",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "DRDO RAC",
+      "listing_url": "https://rac.gov.in/",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/8-12.pdf#page=1",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "C-DAC",
+      "listing_url": "https://www.cdac.in/index.aspx?id=current_jobs",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/EN_No-4.asp",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "NIC",
+      "listing_url": "https://recruitment.nic.in/",
+      "employment_news_evidence": "unverified",
+      "archive_url": null,
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "NIELIT",
+      "listing_url": "https://www.nielit.gov.in/form?center=&formName=Recruitments",
+      "employment_news_evidence": "archive_reference",
+      "archive_url": "https://employmentnews.gov.in/Issue-No-16.pdf#page=48",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "DIC",
+      "listing_url": "https://dic.gov.in/careers/",
+      "employment_news_evidence": "unverified",
+      "archive_url": null,
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "MeitY",
+      "listing_url": "https://www.meity.gov.in/offerings/vacancies",
+      "employment_news_evidence": "unverified",
+      "archive_url": null,
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "CSIR",
+      "listing_url": "https://www.csir.res.in/en/career-opportunities/recruitment?page=0",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-08.pdf#page=32",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "IIT Delhi",
+      "listing_url": "https://ird.iitd.ac.in/current-openings",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/Issue-No-16.pdf#page=42",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "IIT Bombay",
+      "listing_url": "https://www.iitb.ac.in/career/apply/staff",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-29.pdf#page=36",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "BEL",
+      "listing_url": "https://bel-india.in/job-notifications/?page_num=1",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/11-17%20April.pdf#page=23",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "BHEL",
+      "listing_url": "https://careers.bhel.in/index.jsp",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-24.pdf#page=18",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "ONGC",
+      "listing_url": "https://ongcindia.com/web/eng/career/recruitment-notice",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-34.pdf#page=34",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "NTPC",
+      "listing_url": "https://ntpc.co.in/node/266",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-24.pdf#page=6",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "GAIL",
+      "listing_url": "https://www.gailonline.com/CRApplyingGail.html",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/Issue-No-24.pdf#page=35",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "SBI",
+      "listing_url": "https://sbi.bank.in/web/careers/current-openings",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/index4-10aug2012.asp",
+      "rss_lead": null,
+      "phase2_ibps_window": true,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "RBI",
+      "listing_url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx",
+      "employment_news_evidence": "archive_recruitment",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-34.pdf#page=8",
+      "rss_lead": "https://rbi.org.in/Scripts/rss.aspx",
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "SEBI",
+      "listing_url": "https://www.sebi.gov.in/sebiweb/other/careers.jsp",
+      "employment_news_evidence": "archive_reference",
+      "archive_url": "https://employmentnews.gov.in/previous_issue-293.asp",
+      "rss_lead": "https://www.sebi.gov.in/rss.html",
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "NABARD",
+      "listing_url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
+      "employment_news_evidence": "unverified",
+      "archive_url": null,
+      "rss_lead": null,
+      "phase2_ibps_window": true,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    },
+    {
+      "name": "IBPS",
+      "listing_url": "https://www.ibps.in/",
+      "employment_news_evidence": "archive_reference",
+      "archive_url": "https://employmentnews.gov.in/2013/Issue-No-35.pdf#page=4",
+      "rss_lead": null,
+      "phase2_ibps_window": false,
+      "verified_free_redistribution_channel": null,
+      "publication_lag_seconds": null,
+      "enabled": false
+    }
+  ]
+}
