@@ -1,0 +1,54 @@
+name: Catalogue foundation
+on:
+  workflow_dispatch:
+  push:
+    paths: &inputs
+      - 'supabase/migrations/**'
+      - 'tests/fixtures/catalogue.sql'
+      - 'data/source-registry.json'
+      - '.github/workflows/catalogue.yml'
+  pull_request:
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: ${{ job.services.db.ports[5432] }}
+      PGUSER: postgres
+      PGPASSWORD: disposable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify disabled research registry
+        run: |
+          jq -e '.sources | length == 20 and all(.[]; .enabled == false and .poll_interval_minutes == null)' data/source-registry.json
+      - name: Install twice on independent databases and repeat the rollback suite
+        run: |
+          set -euo pipefail
+          psql -X -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated;'
+          for db in first second; do
+            createdb "$db"
+            export PGDATABASE="$db"
+            psql -X -v ON_ERROR_STOP=1 -c 'alter default privileges in schema public grant all on tables to anon, authenticated;'
+            for migration in supabase/phase4_candidate.sql; do
+              psql -X -1 -v ON_ERROR_STOP=1 -f "$migration"
+            done
+            for trial in 1 2; do
+              psql -X -v ON_ERROR_STOP=1 -f tests/fixtures/catalogue.sql
+              test "$(psql -XAtc 'select count(*) from public.organizations')" = 0
+            done
+          done
