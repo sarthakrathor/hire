@@ -2,13 +2,17 @@ name: Catalogue foundation
 on:
   workflow_dispatch:
   push:
-    paths: &inputs
+    paths:
       - 'supabase/migrations/**'
       - 'tests/fixtures/catalogue.sql'
       - 'data/source-registry.json'
       - '.github/workflows/catalogue.yml'
   pull_request:
-    paths: *inputs
+    paths:
+      - 'supabase/migrations/**'
+      - 'tests/fixtures/catalogue.sql'
+      - 'data/source-registry.json'
+      - '.github/workflows/catalogue.yml'
 permissions:
   contents: read
 jobs:
@@ -22,11 +26,11 @@ jobs:
         env:
           POSTGRES_PASSWORD: disposable
         ports:
-          - 5432/tcp
+          - 5432:5432
         options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 10
     env:
       PGHOST: 127.0.0.1
-      PGPORT: ${{ job.services.db.ports[5432] }}
+      PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: disposable
     steps:
