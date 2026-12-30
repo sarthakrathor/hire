@@ -1,0 +1,19 @@
+name: Phase 2 recruitment extraction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [phase2.py, .github/workflows/phase2.yml]
+permissions:
+  contents: read
+jobs:
+  extract:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m venv env && env/bin/pip install playwright beautifulsoup4 httpx
+      - run: env/bin/python phase2.py
