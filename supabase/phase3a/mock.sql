@@ -1,6 +1,9 @@
 -- CI only, emulates Supabase network and scheduler interfaces.
 create schema cron;
 create schema net;
+create schema vault;
+create view vault.decrypted_secrets as
+  select 'hire_phase3a_anon' as name, 'synthetic' as decrypted_secret;
 create function cron.schedule(text,text,text) returns int language sql as 'select 1';
 create function cron.unschedule(text) returns boolean language sql as 'select true';
 create table net._http_response(id bigint,status_code int,headers jsonb,content text,created timestamptz);
