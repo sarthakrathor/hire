@@ -30,6 +30,15 @@ async def render(browser, url):
                 r"() => document.body.innerText.includes('IITD-IRD-') || document.body.innerText.includes('End Date') || document.body.innerText.includes('Last Date')", timeout=16000)
         except BrowserTimeout:
             pass
+        if "ird.iitd" in url:
+            for number in range(1, 6):
+                if number > 1:
+                    control = page.get_by_text(str(number), exact=True).last
+                    await control.click(timeout=3500)
+                    await page.wait_for_timeout(700)
+                rows = await page.locator("tbody tr").all_inner_texts()
+                for row in rows:
+                    print("IITROW", " ".join(row.split()), flush=True)
         return response.status, page.url, await page.content()
     finally:
         await page.close()
@@ -91,6 +100,15 @@ async def main():
     print(datetime.now(ZoneInfo("Asia/Kolkata")))
     async with async_playwright() as pw, httpx.AsyncClient(follow_redirects=True, timeout=20) as client:
         browser = await pw.chromium.launch(channel="chrome")
+        import urllib.request
+        # Revisit the public registration links captured on 30 December.
+        for url in ["https://ibpsreg.ibps.in/cabocdonov26/","https://ibpsreg.ibps.in/rcffodec26/","https://ibpsreg.ibps.in/rcflocedec26/","https://ibpsreg.ibps.in/nabrdamdec26/","https://ibpsreg.ibps.in/ippblmay26/","https://ibpsreg.ibps.in/rcflvapdec26/","https://ibpsreg.ibps.in/bomgeooct26/","https://ibpsreg.ibps.in/crnssbloct26/","https://ibpsreg.ibps.in/nseclnove26/","https://ibpsreg.ibps.in/dpaaaesep26/","https://ibpsreg.ibps.in/sbirajmoct26/"]:
+            try:
+                with urllib.request.urlopen(url, timeout=5) as response:
+                    soup = BeautifulSoup(response.read(500000), "html.parser")
+                    print("WINDOW", url, " ".join(soup.stripped_strings)[:650], flush=True)
+            except OSError as error:
+                print("WINDOW", url, type(error).__name__)
         for group in (RENDER, STATIC[:4], STATIC[4:]):
             results = await asyncio.gather(*(collect(n, browser, client) for n in group), return_exceptions=True)
             for name, result in zip(group, results):
