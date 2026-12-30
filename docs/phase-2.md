@@ -2,6 +2,8 @@
 
 [First run](https://github.com/sarthakrathor/hire/actions/runs/52688191566) · [Follow-up](https://github.com/sarthakrathor/hire/actions/runs/52688370792) · [Pagination and form checks](https://github.com/sarthakrathor/hire/actions/runs/52688582999) · [Collector](../phase2.py)
 
+**Phase 2C correction.** The [attached notice for IRD 317](https://ird.iitd.ac.in/api/uploadsProjectPositions/project_position_1797931027135_qo3v5wc-e086bcac.pdf) withdraws the advertisement despite the date on the index. Retain all 35 rows for reproducibility. Excluding the withdrawal leaves 34 dated candidates, six closing on 30 December and 28 with later dates. [Structured review](phase-2c.md)
+
 **35 dated listings across five sources**, including six closing today (IST). 29 have later deadlines. Dates below use day/month/year. Five-page IIT Delhi sweep: 23 rows minus the repeated correction for 360 and a standalone correction for 166 gives 21. IBPS: 10 dated windows from 11 employer links. IPPBL returned an HTTP error. One count per distinct recruitment advertisement or registration window. The count is a lower bound from the sampled pages. Dates come from official listings or registration pages. A future closing date does not verify form submission. Exclude results, revisions alone, closed windows and undated leads. Multiple titles or locations under a shared notice count once.
 
 ## Dated opportunities
@@ -27,7 +29,7 @@
 | IIT Delhi | [IRD 362](https://ird.iitd.ac.in/current-openings) • Design and Development of Diffractive Optical Element as Spectral… | 08/01/2027 |
 | IIT Delhi | [IRD 361](https://ird.iitd.ac.in/current-openings) • Development of On-demand SinglePhoton Emitters, Single Photon Ava… | 08/01/2027 |
 | IIT Delhi | [IRD 360](https://ird.iitd.ac.in/current-openings) • Rational Design of Composite Solid Polymer electrolytes for High… | 05/01/2027 |
-| IIT Delhi | [IRD 317](https://ird.iitd.ac.in/current-openings) • Development of a high-resolution regional ocean model for marine… | 31/12/2026 |
+| IIT Delhi | [WITHDRAWN — IRD 317](https://ird.iitd.ac.in/current-openings) • Development of a high-resolution regional ocean model for marine… | 31/12/2026 |
 | IIT Delhi | [IRD 359](https://ird.iitd.ac.in/current-openings) • Developing Digital Public Infrastructure for Social Good. (RP0496… | 01/01/2027 |
 | IIT Delhi | [IRD 358](https://ird.iitd.ac.in/current-openings) • Multi-Agent Reinforcement Learning for Smart Grid Management. (RM… | 01/01/2027 |
 | IIT Delhi | [IRD 353](https://ird.iitd.ac.in/current-openings) • Translation and Clinical Evaluation of Auditory Devices. (RP04945… | 04/01/2027 |
