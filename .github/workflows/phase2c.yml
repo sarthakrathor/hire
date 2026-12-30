@@ -1,0 +1,23 @@
+name: Phase 2C structured extraction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [phase2c.py, .github/workflows/phase2c.yml]
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils tesseract-ocr
+          python3 -m venv env
+          env/bin/pip install playwright beautifulsoup4
+      - run: env/bin/python phase2c.py
