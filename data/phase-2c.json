@@ -390,11 +390,22 @@
       "walk_in": "No",
       "ocr_first_page": true,
       "errors": [],
-      "review": null,
+      "review": {
+        "title": "Research Associate",
+        "vacancies": 1,
+        "pay": "67000 + 27% HRA",
+        "qualification": "PhD in Physics, Materials Science, Electronics or Electrical",
+        "experience": "III-V semiconductor fabrication and epitaxial growth"
+      },
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Research Associate",
+        "starting_inr": 67000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -419,11 +430,22 @@
       "walk_in": "No",
       "ocr_first_page": true,
       "errors": [],
-      "review": null,
+      "review": {
+        "title": "Project Scientist",
+        "vacancies": 1,
+        "pay": "47790–62350 + 27% HRA",
+        "qualification": "First-class BTech, MSc or science/engineering postgraduate",
+        "experience": "Etching and measurement technologies"
+      },
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Scientist",
+        "starting_inr": 47790,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -448,11 +470,20 @@
       "walk_in": "No",
       "ocr_first_page": true,
       "errors": [],
-      "review": null,
+      "review": {
+        "experience": "3 years indicated in degraded text; verify on PDF",
+        "closing_time": "17:00",
+        "note": "Designation unresolved"
+      },
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -486,7 +517,12 @@
       "ocr_candidate_title": "Research Associate",
       "ocr_candidate_vacancies": "01",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Research Associate",
+        "starting_inr": 61000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -520,7 +556,12 @@
       "ocr_candidate_title": "Jr. Research Fellow",
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Jr. Research Fellow",
+        "starting_inr": 37000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -552,7 +593,12 @@
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "withdrawn",
-      "employment_type": null
+      "employment_type": null,
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": true
+      }
     },
     {
       "source": "IIT Delhi",
@@ -585,7 +631,12 @@
       "ocr_candidate_title": "Project Scientist",
       "ocr_candidate_vacancies": "1",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Scientist",
+        "starting_inr": 47790,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -619,7 +670,12 @@
       "ocr_candidate_title": "Jr. Research Fellow",
       "ocr_candidate_vacancies": "01",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Jr. Research Fellow",
+        "starting_inr": 37000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -653,7 +709,12 @@
       "ocr_candidate_title": "Sr. Research Fellow",
       "ocr_candidate_vacancies": "01",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -685,7 +746,12 @@
       "ocr_candidate_title": "Scientist",
       "ocr_candidate_vacancies": "01",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Scientist",
+        "starting_inr": 75600,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -720,7 +786,12 @@
       "ocr_candidate_title": "Scientist",
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Coordinator",
+        "starting_inr": 166050,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -745,11 +816,22 @@
       "walk_in": "No",
       "ocr_first_page": true,
       "errors": [],
-      "review": null,
+      "review": {
+        "title": "Project Scientist",
+        "vacancies": 1,
+        "pay": "56000 + 27% HRA",
+        "qualification": "PhD in Physics, Photonics or nanofabrication",
+        "experience": "Waveguide design and fabrication"
+      },
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Scientist",
+        "starting_inr": 56000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -782,7 +864,12 @@
       "ocr_candidate_title": "Project Scientist",
       "ocr_candidate_vacancies": "01",
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Scientist",
+        "starting_inr": 47790,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -817,7 +904,12 @@
       "ocr_candidate_title": "Sr. Project Engineer",
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "closing_today",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Sr. Project Engineer",
+        "starting_inr": 60750,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -850,7 +942,12 @@
       "ocr_candidate_title": "Project Scientist",
       "ocr_candidate_vacancies": "1",
       "status_at_snapshot": "closing_today",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -884,7 +981,12 @@
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "closing_today",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -919,7 +1021,12 @@
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Research Manager",
+        "starting_inr": 100000,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -953,7 +1060,12 @@
       "ocr_candidate_title": "Sr. Project Scientist",
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -988,7 +1100,12 @@
       "ocr_candidate_title": "Project Attendant",
       "ocr_candidate_vacancies": "1",
       "status_at_snapshot": "closing_today",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": "Project Attendant",
+        "starting_inr": 26860,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -1022,7 +1139,12 @@
       "ocr_candidate_title": null,
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "closing_today",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     },
     {
       "source": "IIT Delhi",
@@ -1056,7 +1178,13 @@
       "ocr_candidate_title": "Research Associate",
       "ocr_candidate_vacancies": null,
       "status_at_snapshot": "future_deadline",
-      "employment_type": "contractual"
+      "employment_type": "contractual",
+      "table_check": {
+        "title": null,
+        "starting_inr": null,
+        "withdrawn_detected": false
+      }
     }
-  ]
+  ],
+  "table_review_run": 52691294960
 }
