@@ -1,24 +1,19 @@
 # Hire
 
-Discover Indian public-sector recruitment from official sources. Candidates apply directly through the recruiting organization.
+Hire helps candidates discover Indian public-sector vacancies and apply through official recruitment channels.
 
-## Cloud pilot
+**Status** — Feasibility studies through Phase 3C are complete. Production design is documented. The next milestone is a synthetic catalogue with tested access policies. Live monitoring is disabled pending verified source permissions.
 
-The first connector reads ISRO's central listing. It reports dated notices whose application window is open in India and links to official details. It does not check extensions published separately. A missing or unrecognized table is a failed check.
+[Documentation and research](docs/README.md) · [Architecture](docs/architecture.md) · [Database design](docs/database.md) · [Implementation plan](docs/roadmap.md)
 
-Run the discovery workflow from Actions or use a browser Codespace with Python 3.12:
+## Planned experience
 
-```sh
-python -m unittest
-python discover.py
-```
+- Browse all active posts or run separate saved searches with skills, experience and optional private CVs.
+- See matching reasons, deadlines, corrections and withdrawals in one place.
+- Follow official application links. Candidates manage applications and personal status themselves.
 
-Use standard-library Python for the pilot. Keep spending limits at zero. Live checks depend on source availability from the runner. Scheduled monitoring, durable storage, alerts and deployment are future work.
+## Development
 
-## Next steps
+The target is ₹0 for personal use with a Vercel frontend and Supabase Free in Mumbai. GitHub hosts source control and bounded tests. The existing Python scripts and hosted experiments are research artifacts.
 
-1. Audit missed rows, amendments and official application links. Compare C-DAC, DIC, CSIR and IBPS from cloud runners.
-2. Persist shared public notices with publication, discovery and last-checked times. Deduplicate revisions and retire expired notices.
-3. Add manual browsing, separate private search profiles and opt-in notifications.
-
-This repository is public. Keep resumes, personal settings, subscription lists and secrets in private storage outside Git and workflow logs.
+Run the Python pilot unit tests with `python -m unittest` on Python 3.12 in a cloud test environment. Keep live collection disabled. This repository is public. Never commit secrets or candidate data.
