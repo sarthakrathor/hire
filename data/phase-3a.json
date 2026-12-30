@@ -1,0 +1,123 @@
+{
+  "date_utc": "2026-12-30",
+  "region": "ap-south-1",
+  "plan": "Free",
+  "source": "Synthetic fixture, no recruiting websites",
+  "status": "finished",
+  "remaining_schedules": 0,
+  "queued_http": 0,
+  "scheduled_ticks": [
+    {
+      "step": 1,
+      "offset_ms": 25,
+      "observed_ms": 48927,
+      "collector_status": null,
+      "final_http": 200,
+      "outcome": "failed",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 2,
+      "offset_ms": 43,
+      "observed_ms": 24022,
+      "collector_status": 200,
+      "final_http": 200,
+      "outcome": "applied",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 3,
+      "offset_ms": 20,
+      "observed_ms": 4162,
+      "collector_status": 503,
+      "final_http": 503,
+      "outcome": "failed",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 4,
+      "offset_ms": 21,
+      "observed_ms": 4349,
+      "collector_status": 200,
+      "final_http": 200,
+      "outcome": "applied",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 5,
+      "offset_ms": 20,
+      "observed_ms": 4521,
+      "collector_status": 304,
+      "final_http": 304,
+      "outcome": "unchanged",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 6,
+      "offset_ms": 38,
+      "observed_ms": 4733,
+      "collector_status": 200,
+      "final_http": 200,
+      "outcome": "applied",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 7,
+      "offset_ms": 26,
+      "observed_ms": 4945,
+      "collector_status": 304,
+      "final_http": 304,
+      "outcome": "unchanged",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 8,
+      "offset_ms": 27,
+      "observed_ms": 114,
+      "collector_status": 200,
+      "final_http": 200,
+      "outcome": "applied",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 9,
+      "offset_ms": 23,
+      "observed_ms": 306,
+      "collector_status": 304,
+      "final_http": 304,
+      "outcome": "unchanged",
+      "region": "ap-south-1"
+    },
+    {
+      "step": 10,
+      "offset_ms": 41,
+      "observed_ms": 502,
+      "collector_status": 304,
+      "final_http": 304,
+      "outcome": "unchanged",
+      "region": "ap-south-1"
+    }
+  ],
+  "observed_p95_ms_successful": 17345,
+  "revisions": 4,
+  "signal_rows": 4,
+  "final_active_revision": 4,
+  "realtime_observation": {
+    "revision": 2,
+    "delivery_ms": 218,
+    "client": "Mumbai Edge observer"
+  },
+  "outbound_control": {
+    "initial_http": 200,
+    "initial_ms": 276,
+    "conditional_http": 304,
+    "total_ms": 278
+  },
+  "fixture_worker_shutdown_logs": {
+    "count": 8,
+    "min_cpu_time_used": 13,
+    "max_cpu_time_used": 17,
+    "max_memory_used_bytes": 10544877
+  },
+  "edge_invocations_observed": 13
+}
