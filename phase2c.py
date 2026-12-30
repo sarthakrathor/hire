@@ -53,10 +53,10 @@ def pdf(record):
         raise ValueError("Expected PDF")
     text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=data,
                           stdout=subprocess.PIPE, check=True, timeout=20).stdout.decode()
-    if len(text.strip()) < 150:
-        image = subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "1900", "-png", "-"],
+    if len(text.strip()) < 150 or record["source"] == "IIT Delhi":
+        image = subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "2400", "-png", "-"],
                                input=data, capture_output=True, check=True, timeout=25)
-        text = subprocess.run(["tesseract", "stdin", "stdout"], input=image.stdout,
+        text = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "6"], input=image.stdout,
                               capture_output=True, check=True, timeout=35).stdout.decode()
         record["ocr_first_page"] = True
     return text
@@ -66,12 +66,28 @@ def inspect_text(record, text):
     lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
     pattern = r"project (?:scientist|assistant|associate|attendant|engineer|consultant|manager)|research (?:fellow|associate|scholar)|jrf|srf|security assistant|director|qualification|salary|stipend|consolidated|experience|years? of age|application.*(?:by|before|date)|2027|(?:rs\.?|₹)\s*\d"
     record["evidence"] = [line[:185] for line in lines if re.search(pattern, line, re.I)][:10]
+    if record["source"] == "IIT Delhi":
+        # Keep the role table separate from general application instructions.
+        start = next((i for i, line in enumerate(lines) if re.search(
+            r"post\s*\(s|consolidated (pay|fellow)|qualifications|fellowship /", line, re.I)), 10)
+        excerpt = lines[max(0, start-1):start+13]
+        record["evidence"] = excerpt
+        for line in excerpt:
+            role = match(r"\b((?:(?:sr|jr|senior|junior)\.?\s+)?(?:project\s+)?(?:scientist|research fellow|research associate|project assistant|project attendant|project engineer|project consultant|project manager|project associate|project scientist|JRF|SRF))\b", line)
+            if role and re.search(r"\d", line):
+                record["title"] = role
+                record["vacancies"] = match(r"\(\s*(\d{1,2})\s*\)", line)
+                break
     if record["source"] == "CSIR":
         flat = " ".join(lines)
         record["title"] = match(r"\b(Security Assistant|Directors?)\b", flat)
         dates = re.findall(r"\b(?:[0-3]?\d[./]01[./]2027|[0-3]?\d(?:st|nd|rd|th)? January,? 2027)", flat, re.I)
         unique = {date_iso(re.sub(r"(?<=\d)(st|nd|rd|th)|,", "", d)) for d in dates}
-        if len(unique) == 1:
+        primary = match(r"Last Date for receipt / submission of applications:\s*(\d\d\.\d\d\.\d{4})", flat)
+        if primary:
+            record["deadline"] = date_iso(primary)
+            record["additional_dates"] = sorted(d for d in unique if d and d != record["deadline"])
+        elif len(unique) == 1:
             record["deadline"] = unique.pop()
 
 
@@ -82,7 +98,7 @@ def render(page, records):
         row = page.locator("tr").filter(has_text="07/361/2026/NDL/FM").last
         text = row.inner_text()
         r = records[0]
-        r["title"] = text.split("to be deployed")[0].strip()
+        r["title"] = text.split("to be deployed")[0].lstrip("0123456789 \t\n")
         r["deadline"] = date_iso(re.findall(r"\d\d/\d\d/\d{4}", text)[-1])
         for link in row.locator("a").all():
             if "apply" in link.inner_text().lower():
@@ -115,7 +131,9 @@ def extract(r):
     if source == "IBPS":
         soup = BeautifulSoup(fetch(url), "html.parser")
         text = " ".join(soup.get_text(" ", strip=True).split())
-        r["title"] = text.split("Important Events")[0][:340]
+        title = text.split("Important Events")[0].strip()
+        half = len(title) // 2
+        r["title"] = title[:half] if title[:half] == title[half+1:] else title[:340]
         close = match(r"Closure of registration of application\s*(\d\d/\d\d/\d{4})", text)
         if close:
             r["application_url"] = url
@@ -150,14 +168,20 @@ def main():
                 print("Browser error", source, str(exc)[:180])
             page.close()
         browser.close()
-    for r in records:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def process(r):
         try:
             extract(r)
         except Exception as exc:
             r["errors"].append(str(exc)[:100])
         r["deadline_match"] = r["deadline"] == r["reference_deadline"]
-        print("RECORD", json.dumps(r, ensure_ascii=False), flush=True)
-        time.sleep(0.3)
+        time.sleep(0.5)
+        return r
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for record in pool.map(process, records):
+            print("RECORD", json.dumps(record, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
