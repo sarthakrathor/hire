@@ -4,7 +4,7 @@
 
 ## Current baseline
 
-[Phase 4](phase-4.md) is installed on Supabase Free. The [Phase 5 dashboard](phase-5.md) uses isolated fictional listings. [Phase 6](phase-6.md) adds private profiles and CVs on the deployed site. [Phase 7](phase-7.md) adds a self-stopping discovery demo with private notifications. The hosted experiments do not constitute a production service. Zero of 20 research targets have verified free automated publication rights in the recorded studies. All remain disabled. Recheck permissions and quotas before activation.
+[Phase 4](phase-4.md) is installed on Supabase Free. The [Phase 5 dashboard](phase-5.md) uses isolated fictional listings. [Phase 6](phase-6.md) adds private profiles and CVs on the deployed site. [Phase 7](phase-7.md) adds a self-stopping discovery demo with private notifications. [Phase 8](phase-8.md) separates manual official links from simulated results. The hosted experiments do not constitute a production service. Zero of 20 research targets have verified free automated publication rights in the recorded studies. All remain disabled. Recheck permissions and quotas before activation.
 
 | Decision | Reference |
 | --- | --- |
@@ -29,6 +29,7 @@ Candidates can browse all active vacancies or use several saved searches. They c
 | [Phase 5](phase-5.md) | [Open the synthetic dashboard](https://hire-five-eta.vercel.app) · Live checks and Vercel settings. |
 | [Phase 6](phase-6.md) | Auth delivery limits, profile matching, private CVs, isolation tests and recovery. |
 | [Phase 7](phase-7.md) | Automated synthetic changes, inbox, quota controls and shutdown evidence. |
+| [Phase 8](phase-8.md) | ISRO reference, [evidence](../data/phase-8.json) and [unsent draft](isro-inquiry.md). |
 
 ## Repository practices
 
