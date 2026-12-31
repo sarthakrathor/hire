@@ -2,7 +2,7 @@
 
 [Design index](README.md) · [Architecture](architecture.md) · [Delivery gates](roadmap.md)
 
-Target schema for Supabase Postgres. Implement through reviewed migrations. The Phase 3A experiments stay isolated. Never import historical pilot listings as live records.
+Target schema for Supabase Postgres. See [Phase 4](phase-4.md) for the installed subset and verification results. Implement through reviewed migrations. The Phase 3A experiments stay isolated. Never import historical pilot listings as live records.
 
 ## Relationships
 
