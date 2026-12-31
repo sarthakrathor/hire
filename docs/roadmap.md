@@ -36,6 +36,8 @@ Build disabled source schedules, budget reservations, short workers, versioned w
 
 ## 8 · One-source personal beta
 
+[Admission review](phase-8.md) completed for ISRO. A manual, attributed reference is deployed. Recurring monitoring and the seven-day trial remain blocked on verified source rights. The [permission inquiry](isro-inquiry.md) is unsent.
+
 Requires phases 4–7 and documented authorization. Deploy reviewed migrations, workers and client in that order. Enable only the approved source at its permitted cadence. Compare against a manually verified reference set for at least seven days. Extend the trial until it includes real changes or report insufficient observations. Label all coverage gaps.
 
 **Exit** — Reconcile every sampled notice and correction. Resolve any missed withdrawals, incorrect destinations or account leaks before expansion. Compare latency with the [priority target](architecture.md), distinguish upstream delay, and project a 31-day budget including failures. Rehearse pause, replay and rollback. No authorization means the product remains a demo.
