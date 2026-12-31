@@ -1,7 +1,8 @@
 import React, {useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Search,MapPin,BriefcaseBusiness,Clock3,SlidersHorizontal,ArrowUpRight,ChevronRight,X,Layers,Orbit,Waves,TrainFront,Zap,ChartColumn,GraduationCap} from 'lucide-react'
-import {jobs,today,date} from './jobs'
+import Inbox from './Inbox'
+import {jobs as fixtures,today,date} from './jobs'
 import './style.css'
 import {db,callback,match,table,Profile} from './account'
 import type {User} from '@supabase/supabase-js'
@@ -17,6 +18,8 @@ function Session({notice}:{notice:string}){
 }
 
 function App({user,notice}:{user:User|null,notice:string}){
+  const [discovered,publish]=useState<typeof fixtures>([])
+  const jobs=[...discovered,...fixtures].sort((a,b)=>b.start-a.start)
   const [profiles,list]=useState<Profile[]>([])
   const [mode,view]=useState('')
   const [panel,show]=useState(false)
@@ -94,6 +97,7 @@ function App({user,notice}:{user:User|null,notice:string}){
         {profiles.length>1&&<button aria-pressed={combined} onClick={()=>{reset();view('all');order('Best match')}}>All matches</button>}
         <button className="save" onClick={()=>show(true)}>{current?'Edit profile':'+ Save search'}</button>
       </div>}
+      {user&&<Inbox owner={user.id} {...{profiles,refresh,publish}}/>}
       {panel&&<Panel {...{user,profiles,current,query,filters,refresh,select}} close={()=>show(false)}/>}
       <label className="search"><Search/><input type="search" maxLength={160} aria-label="Search jobs" placeholder="Search roles, skills or organizations" value={query} onChange={e=>search(e.target.value)}/></label>
       <div className="layout">
@@ -111,7 +115,7 @@ function App({user,notice}:{user:User|null,notice:string}){
             const Icon=[Layers,Waves,TrainFront,Orbit,Zap,ChartColumn][j.org]
             return <a className="card" href={'#/'+j.id} key={j.id}>
               <div className={'logo c'+j.org}><Icon size={26}/></div>
-              <div className="body"><h2>{j.title} {j.start===now&&<small>New</small>}</h2>{j.employer}
+              <div className="body"><h2>{j.title} {j.id.startsWith('SIM-')&&<small>Discovery demo</small>} {j.start===now&&<small>New</small>}</h2>{j.employer}
               <div className="meta"><span><MapPin/>{j.city}</span><span><BriefcaseBusiness/>{j.years?j.years+'+ yrs':'Fresher'}</span><span><GraduationCap/>{j.degree}</span></div>
               {reasons.get(j.id)?.map(reason=><p className="reason" key={reason}>Matched {reason}</p>)}
               <div className="tags">{j.skills.split(', ').map(s=><em key={s}>{s}</em>)}</div></div>
