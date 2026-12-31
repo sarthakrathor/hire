@@ -2,7 +2,7 @@
 import {test,expect} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 test('Account workspace with local email delivery',async({page,request})=>{
-  test.setTimeout(60000)
+  test.setTimeout(150000)
   const origin='http://127.0.0.1:3000'
   const mailbox='http://127.0.0.1:54324'
   await page.setViewportSize({width:390,height:850})
@@ -48,6 +48,25 @@ test('Account workspace with local email delivery',async({page,request})=>{
   await page.reload()
   await click('All matches')
   await expect(page.locator('.card')).toHaveCount(3)
+  const bell=page.getByRole('button',{name:/Notifications/})
+  await bell.click()
+  await page.getByRole('checkbox',{name:'FDE'}).uncheck()
+  await expect(page.getByRole('checkbox',{name:'FDE'})).not.toBeChecked()
+  await click('Start discovery demo')
+  await expect(page.getByText('Demo complete')).toBeVisible({timeout:90000})
+  await expect(bell).toContainText('4 unread')
+  await expect(page.locator('.message')).toHaveCount(4)
+  await page.reload()
+  await expect(bell).toContainText('4 unread')
+  await bell.click()
+  await page.getByRole('link',{name:/Withdrawn.*Data Engineer/}).click()
+  await expect(page.getByText('This opportunity is no longer available.')).toBeVisible()
+  await expect(page.getByText('Preview application')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(bell).toContainText('3 unread')
+  await click('Mark all as read')
+  await expect(bell).toContainText('0 unread')
+  await bell.click()
   await click('SE')
   await expect(search).toHaveValue('Software')
   await click('Edit profile')
