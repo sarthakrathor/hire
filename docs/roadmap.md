@@ -20,6 +20,8 @@ Build the static client and catalogue query. Add Explore filters, deterministic 
 
 ## 6 · Accounts and matching
 
+[Personal beta deployed](phase-6.md). Auth, profile matching and private PDF operations are enabled. The beta uses authenticated downloads without signed links. Keep real candidate onboarding gated on email delivery, a full private restore drill and file validation. Notice follows are deferred to live catalogue integration.
+
 Configure Supabase Auth with a supported free sign-in flow. Verify callback allowlists, signup limits and recovery before invitations. Implement profiles, optional private PDF storage, shared matching logic, ranking explanations, follow and deletion. Defer uploads if secure validation or private backup cannot fit the free envelope.
 
 **Exit** — Two test accounts each save three independent SE, FDE and DE profiles. Switching takes one click. Combined results preserve reasons without duplicates. Test direct API and Storage isolation, profile edits, deletion and expired signed URLs. Record a successful private restore rehearsal before real candidate data.
