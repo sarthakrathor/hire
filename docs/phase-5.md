@@ -18,4 +18,22 @@ For a personal [Hobby deployment](https://vercel.com/docs/plans/hobby), import s
 
 ## Verification
 
-[GitHub Actions run 52996556950](https://github.com/sarthakrathor/hire/actions/runs/52996556950) passed the production build and both Chromium scenarios. Earlier tests caught a missing React runtime import and a race in the walk-in dialog test. Both were corrected. Deployment awaits Vercel sign-in and Hobby workspace verification.
+[GitHub Actions run 52996556950](https://github.com/sarthakrathor/hire/actions/runs/52996556950) passed the production build and both Chromium scenarios. Earlier tests caught a missing React runtime import and a race in the walk-in dialog test. Both were corrected. Vercel confirmed the Hobby workspace and a successful production deployment.
+
+## Live demo
+
+[Open Hire](https://hire-five-eta.vercel.app) · [First deployed revision](https://github.com/sarthakrathor/hire/commit/eaffd54607db243da19295b9b42ed233b8d2e3a8)
+
+Project `hire` imports the existing main branch through Vercel for GitHub. The root is `web` with the Vite preset. Production here refers to the hosting environment. All vacancies remain fictional. No paid add-on, custom domain or Supabase connection was configured.
+
+| Live browser check | Observed |
+| --- | --- |
+| Fresh load and refresh | Synthetic demo label and 12 active jobs |
+| Closing soon | Graduate Engineer first |
+| Bengaluru and React | Software Engineer was the sole result |
+| Details and online preview | Eligibility, dates and a simulated application with no form |
+| Unmatched query and reset | Empty state, then all 12 jobs |
+| Walk-in | Project Assistant with attendance instructions and no online action |
+| Direct application routes for DEMO-113 and DEMO-114 | Expired and withdrawn jobs both reported unavailable |
+
+The mobile and desktop widths were exercised in CI. The live checks above used the in-app browser. Keep live sources disabled pending permission. Pagination, unknown fields, amended deadlines and verified external redirects still need integration coverage before real data is enabled.
