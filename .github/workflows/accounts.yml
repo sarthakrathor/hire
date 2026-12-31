@@ -2,9 +2,9 @@ name: Account isolation
 on:
   workflow_dispatch:
   push:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
   pull_request:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
 permissions:
   contents: read
 jobs:
@@ -28,3 +28,15 @@ jobs:
           supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime,imgproxy > /dev/null
           export ANON_KEY="$(supabase status -o env | sed -n 's/^ANON_KEY="\(.*\)"/\1/p')"
           node ../tests/accounts.mjs
+          cd ../web
+          # Replace the public project settings only in the disposable runner checkout.
+          sed -i -E "s|https://[a-z]+.supabase.co|http://127.0.0.1:54321|g; s|sb_publishable_[a-zA-Z0-9_-]+|$ANON_KEY|g" account.ts
+          sed -i 's|https://hire-five-eta.vercel.app/|http://127.0.0.1:3000/|g' Panel.tsx
+          ! grep -E 'supabase\.co|vercel\.app' account.ts Panel.tsx
+          cp ../tests/workspace.spec.ts .
+          npm install --no-audit --no-fund
+          npm run build
+          npx playwright install chromium --only-shell
+          npm run preview -- --host 127.0.0.1 --port 3000 &
+          curl --retry 8 --retry-connrefused http://127.0.0.1:3000
+          npx playwright test workspace.spec.ts
