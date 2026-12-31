@@ -39,3 +39,9 @@ Operators can disable the synthetic budget and unschedule only hire-demo-7. Revi
 - Earlier attempts caught a SQL quoting error before migration and a timing issue while waiting for a profile preference update. The switch now shows pending intent while the server confirms the preference.
 
 Reproduce with [Account isolation](../.github/workflows/accounts.yml). See the [SQL assertions](../tests/discovery.sql), [two-account API checks](../tests/discovery.mjs) and [mobile browser scenario](../tests/workspace.spec.ts).
+
+### Final end-to-end run
+
+[Run 53006402414](https://github.com/sarthakrathor/hire/actions/runs/53006402414) passed with Realtime enabled. The API scenario produced five events, 2,229 serialized bytes, zero undelivered records and 3 ms median and p95 insertion-to-dispatch across five observations. The three relations occupied 147,456 allocated bytes before and after the small run, reusing available pages. This does not imply zero per-event storage cost.
+
+The separate 390 px Chromium scenario passed in 51.4 seconds including login, profiles, three scheduled stages, a reload and private file checks. Muting FDE left four alerts. Opening the withdrawal reduced unread to three, blocked the application preview and marking all read cleared the counter. The schedule was absent at the end. The fallback refresh was enabled, so this run does not isolate websocket-only latency.
