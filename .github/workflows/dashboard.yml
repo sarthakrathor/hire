@@ -1,0 +1,31 @@
+name: Dashboard
+on:
+  workflow_dispatch:
+  push:
+    paths: ['web/**', '.github/workflows/dashboard.yml']
+  pull_request:
+    paths: ['web/**', '.github/workflows/dashboard.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install chromium --only-shell
+      - run: |
+          npm run preview &
+          curl --retry 10 --retry-connrefused http://localhost:4173
+          npx playwright test
