@@ -80,6 +80,16 @@ Example profile filter payload, version 1
 
 Validate allowed keys, types, array lengths and code dictionaries in the database and client. OR within a category and AND across required categories. Use the same parameterized query for Explore, profile results and worker matching. Return reasons, unknowns and preference matches. Rank by matched preferences then newest first. Keep each profile independent. Combine by post ID only after evaluation. Avoid persisting a candidate-by-post matrix.
 
+## Phase 7 deployed relations
+
+[Migration](../supabase/migrations/20261231165835_hire_synthetic_discovery_inbox.sql) · [Runtime and limits](phase-7.md)
+
+- search_profiles.alerts_enabled is editable by the profile owner. The beta uses updated_at as the alert cutoff.
+- discovery_runs holds a single account-owned request and scheduler progress. Only owner_id can be supplied by clients.
+- discovery_events stores synthetic revisions and acts as an outbox. Its key is owner_id, job_key and version. The latest revision wins on dashboard refresh.
+- notifications links owner_id and event_id with a composite foreign key. Only is_read can be changed by the owner. Realtime publishes notifications and run progress under RLS.
+- hire_internal.discovery_budget contains one synthetic allowance and 20 disabled external sources. Worker functions and budget data have no browser grants. No event writes target the shared production catalogue.
+
 ## Write and recovery protocol
 
 1. Check the lease token and authorization inside the transaction. Resolve source identity and lock the canonical post. Reject stale responses and quarantine conflicting evidence.
