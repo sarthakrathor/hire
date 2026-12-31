@@ -47,6 +47,8 @@ For deployed behavior, see [Phase 6](phase-6.md). Email links are limited to pro
 
 ## Source admission and processing
 
+**Current implementation** — The [Phase 7 demo](phase-7.md) uses a private synthetic Postgres adapter. The timer starts on request and stops on drain. The HTTP architecture below is reserved for approved sources. No live connectors are enabled.
+
 The [registry](../data/source-registry.json) contains 20 research targets. All start disabled. [Alternative channels](phase-3c.md) yielded no verified ₹0 redistribution feed. Synthetic data is the first working catalogue. Clearly label it and isolate it from real search results. Do not load historical research extracts into Supabase by default.
 
 1. An operator records evidence for automated retrieval, storage, display, attribution, links, permitted paths and polling frequency. Review [Supabase's policy](https://supabase.com/aup). Expired or revoked authorization stops collection and triggers review of retained data. Production only reads approved source IDs. Block arbitrary user-supplied fetch URLs.
