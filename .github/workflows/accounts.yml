@@ -25,7 +25,6 @@ jobs:
           supabase init
           mkdir -p supabase/migrations
           cp ../supabase/migrations/*.sql supabase/migrations/
-          cp ../supabase/phase6_candidate.sql supabase/migrations/20261231162000_accounts.sql
           supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime,imgproxy > /dev/null
           export ANON_KEY="$(supabase status -o env | sed -n 's/^ANON_KEY="\(.*\)"/\1/p')"
           node ../tests/accounts.mjs
