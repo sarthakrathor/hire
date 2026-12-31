@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Architecture](architecture.md) · [Database](database.md)
 
-Phases 1–3C are research. [Phase 4 database work](phase-4.md) passed CI and hosted verification. Source permission remains open in parallel. [Phase 5](phase-5.md) has a synthetic client. Verify deployment before advancing. Advance on evidence. Keep every integration disabled by default and require a free path for testing, operation and recovery.
+Phases 1–3C are research. [Phase 4 database work](phase-4.md) passed CI and hosted verification. Source permission remains open in parallel. [Phase 5](phase-5.md) is deployed on Vercel Hobby and smoke-tested. [Open the synthetic dashboard](https://hire-five-eta.vercel.app). Remaining integration tests are listed in the Phase 5 report. Advance on evidence. Keep every integration disabled by default and require a free path for testing, operation and recovery.
 
 ## 4 · Foundation and source permission
 
