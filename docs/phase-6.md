@@ -37,6 +37,6 @@ The production Site URL is https://hire-five-eta.vercel.app with no additional w
 
 ## Operations
 
-The internal membership table intentionally has RLS and no client policy. Supabase also flagged the owner policy for query planning despite scalar subqueries around Auth calls. Recheck with realistic plans before expansion. The pre-existing pg_net warning remains under review. Keep scheduled discovery off.
+The internal membership table intentionally has RLS and no client policy. Supabase also flagged the owner policy for query planning despite scalar subqueries around Auth calls. Recheck with realistic plans before expansion. The pre-existing pg_net warning remains under review. Keep external discovery off. The [Phase 7 private inbox](phase-7.md) supports a bounded synthetic schedule.
 
 To roll back the UI, redeploy the last verified Phase 5 build. This alone does not revoke database access. If isolation is suspect, revoke profile grants and disable bucket policies through a reviewed emergency migration, verify direct denial and reconcile files before restoring access. Preserve user data. Future notice follows, event alerts and verified external applications require the live catalogue integration.
