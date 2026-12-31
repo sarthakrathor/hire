@@ -2,6 +2,8 @@
 
 [Documentation](README.md) · [Client](../web/main.tsx) · [Sample records](../web/jobs.ts) · [Browser tests](../web/dashboard.spec.ts)
 
+This report describes the original guest-only build. The [current account beta](phase-6.md) connects to Supabase for authentication, saved profiles and private files.
+
 The React and TypeScript client runs as a static Vite build. No Supabase credentials, accounts, live feeds, tracking pixels or application submissions are used. Search terms stay in memory. The tab stores only a synthetic baseline day in session storage. A fresh session resets the demonstration dates.
 
 ## Explore
