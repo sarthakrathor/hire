@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.76.8
       - name: Start disposable Auth, REST, Postgres and Storage
         run: |
           mkdir sandbox && cd sandbox
