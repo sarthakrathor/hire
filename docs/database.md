@@ -55,6 +55,8 @@ Use a stored tsvector with a GIN index for title and keywords, GIN for frequentl
 
 ## Candidate data
 
+**Deployed subset.** The [Phase 6 beta](phase-6.md) uses search_profiles and a private file per immutable account slot. The following normalized CV, follow and alert relations describe the longer-term design. Use the [actual migration](../supabase/migrations/20261231162422_hire_profiles_private_cvs.sql) for current API fields and grants.
+
 Every owner_id references auth.users(id) on delete cascade. Index owner paths. Enforce owner_id = (select auth.uid()) for authenticated reads, updates and deletes and WITH CHECK for inserts and updates. Never trust an account ID from a request body. Enable RLS in the same migration that creates each exposed table.
 
 | Relation | Fields and invariants |
