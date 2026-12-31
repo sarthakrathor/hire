@@ -3,8 +3,35 @@ import {createRoot} from 'react-dom/client'
 import {Search,MapPin,BriefcaseBusiness,Clock3,SlidersHorizontal,ArrowUpRight,ChevronRight,X,Layers,Orbit,Waves,TrainFront,Zap,ChartColumn,GraduationCap} from 'lucide-react'
 import {jobs,today,date} from './jobs'
 import './style.css'
+import {db,callback,match,table,Profile} from './account'
+import type {User} from '@supabase/supabase-js'
+import Panel from './Panel'
 
-function App(){
+function Session({notice}:{notice:string}){
+  const [user,change]=useState<User|null>(null)
+  useEffect(()=>{
+    const {data}=db.auth.onAuthStateChange((event,session)=>change(session?.user??null))
+    return ()=>data.subscription.unsubscribe()
+  },[])
+  return <App key={user?.id||'guest'} user={user} notice={notice}/>
+}
+
+function App({user,notice}:{user:User|null,notice:string}){
+  const [profiles,list]=useState<Profile[]>([])
+  const [mode,view]=useState('')
+  const [panel,show]=useState(false)
+  const [problem,warn]=useState(notice)
+  const current=profiles.find(p=>p.id===mode)
+  async function refresh(){
+    const {data,error}=await table().select('*').eq('owner_id',user!.id).order('slot')
+    if(error)throw Error('Cannot load profiles. Please refresh or sign in again.')
+    list(data);warn('')
+    return data as Profile[]
+  }
+  useEffect(()=>{if(user)refresh().catch(e=>warn(e.message))},[])
+  function select(p?:Profile){
+    search(p?.keywords||'');set(p?.filters||{});view(p?.id||'');order(p?'Best match':'Newest first')
+  }
   const [now,tick]=useState(today)
   const [query,search]=useState('')
   const [filters,set]=useState<Record<string,string>>({})
@@ -32,19 +59,43 @@ function App(){
   function options(k:string){
     return k==='deadline'?['3','7','14','30']:[...new Set(active.map(j=>String(j[k])))].sort()
   }
-  const results=active.filter(j=>query.toLowerCase().trim().split(/\s+/).every(q=>
-    [j.title,j.employer,j.skills,j.city,j.id].join(' ').toLowerCase().includes(q)) &&
-    Object.entries(filters).every(([k,v])=>!v || (k==='deadline'?j.end-now<=Number(v):String(j[k])===v)))
+  const draft={keywords:query,filters,experience:current?.experience??null,skills:current?.skills||''}
+  const combined=mode==='all'
+  const reasons=new Map<string,string[]>()
+  const scores=new Map<string,number>()
+  const results=active.filter(j=>{
+    if(match(j,draft,now)===null)return false
+    if(!combined&&!current)return true
+    const labels:string[]=[]
+    for(const p of combined?profiles:[{...current!,...draft}]){
+      const hits=match(j,p,now)
+      if(hits===null)continue
+      scores.set(j.id,Math.max(scores.get(j.id)||0,hits.length))
+      labels.push([p.name,...hits].join(' · '))
+    }
+    reasons.set(j.id,labels)
+    return labels.length>0
+  })
+  if(sort==='Best match')results.sort((a,b)=>(scores.get(b.id)||0)-(scores.get(a.id)||0))
   if(sort==='Closing soon') results.sort((a,b)=>a.end-b.end)
   if(sort==='Most vacancies') results.sort((a,b)=>b.seats-a.seats)
-  const reset=()=>{set({});search('')}
+  const reset=()=>select()
   const close=()=>{history.replaceState(null,'',location.pathname);route('')}
   return <>
-    <header><nav><b><Layers size={27}/>hire</b><strong>Explore jobs</strong><small>Synthetic demo</small></nav></header>
+    <header><nav><b><Layers size={27}/>hire</b><strong>Explore jobs</strong><small>Synthetic demo</small>
+      <button className="authButton" onClick={()=>show(true)}>{user?'My account':'Sign in'}</button></nav></header>
     <main>
       <div className="intro"><h1>Explore opportunities</h1>
       <p>Public sector jobs across India · Fictional listings for testing only</p></div>
-      <label className="search"><Search/><input type="search" aria-label="Search jobs" placeholder="Search roles, skills or organizations" value={query} onChange={e=>search(e.target.value)}/></label>
+      {problem&&<p role="alert">{problem}</p>}
+      {user&&<div className="profiles">
+        <button aria-pressed={!mode} onClick={reset}>Explore</button>
+        {profiles.map(p=><button key={p.id} aria-pressed={mode===p.id} onClick={()=>select(p)}>{p.name}</button>)}
+        {profiles.length>1&&<button aria-pressed={combined} onClick={()=>{reset();view('all');order('Best match')}}>All matches</button>}
+        <button className="save" onClick={()=>show(true)}>{current?'Edit profile':'+ Save search'}</button>
+      </div>}
+      {panel&&<Panel {...{user,profiles,current,query,filters,refresh,select}} close={()=>show(false)}/>}
+      <label className="search"><Search/><input type="search" maxLength={160} aria-label="Search jobs" placeholder="Search roles, skills or organizations" value={query} onChange={e=>search(e.target.value)}/></label>
       <div className="layout">
         <aside><div className="row"><strong><SlidersHorizontal/> Filters</strong><button onClick={reset}>Clear all</button></div>
         {Object.entries(fields).map(([k,label])=><label key={k}>{label}
@@ -53,7 +104,7 @@ function App(){
           </select></label>)}</aside>
         <section><div className="row toolbar"><strong aria-live="polite">{results.length} {results.length===1?'opportunity':'opportunities'}</strong>
           <select aria-label="Sort results" value={sort} onChange={e=>order(e.target.value)}>
-            {['Newest first','Closing soon','Most vacancies'].map(s=><option key={s}>{s}</option>)}
+            {(current||combined?['Best match','Newest first','Closing soon','Most vacancies']:['Newest first','Closing soon','Most vacancies']).map(s=><option key={s}>{s}</option>)}
           </select></div>
           {!results.length&&<article>No matching roles. <button onClick={reset}>Reset search</button></article>}
           {results.map(j=>{
@@ -62,6 +113,7 @@ function App(){
               <div className={'logo c'+j.org}><Icon size={26}/></div>
               <div className="body"><h2>{j.title} {j.start===now&&<small>New</small>}</h2>{j.employer}
               <div className="meta"><span><MapPin/>{j.city}</span><span><BriefcaseBusiness/>{j.years?j.years+'+ yrs':'Fresher'}</span><span><GraduationCap/>{j.degree}</span></div>
+              {reasons.get(j.id)?.map(reason=><p className="reason" key={reason}>Matched {reason}</p>)}
               <div className="tags">{j.skills.split(', ').map(s=><em key={s}>{s}</em>)}</div></div>
               <div className="right"><span className={j.end-now<=3?'urgent':''}><Clock3/>Closes {date(j.end)}</span>
               <p>{j.seats} {j.seats===1?'opening':'openings'}</p><strong>View details <ChevronRight/></strong></div>
@@ -84,4 +136,5 @@ function App(){
     </dialog>
   </>
 }
-createRoot(document.getElementById('root')!).render(<App/>)
+const root=createRoot(document.getElementById('root')!)
+callback().catch(()=>'Sign-in failed. Please try again.').then(notice=>root.render(<Session notice={notice}/>))
