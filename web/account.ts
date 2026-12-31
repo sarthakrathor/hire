@@ -8,7 +8,7 @@ export const db=createClient('https://curmnfdslosurjszkxlb.supabase.co',
 export const bucket=db.storage.from('hire-cvs')
 export const table=()=>db.from('search_profiles')
 export type Criteria={keywords:string,filters:Record<string,string>,experience:number|null,skills:string}
-export type Profile=Criteria & {name:string,slot:number,id:string,owner_id:string}
+export type Profile=Criteria & {alerts_enabled:boolean,name:string,slot:number,id:string,owner_id:string}
 export type Job=typeof jobs[number]
 export function match(j:Job,c:Criteria,now:number){
   const text=[j.title,j.employer,j.skills,j.city,j.id].join(' ').toLowerCase()
