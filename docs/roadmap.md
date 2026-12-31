@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Architecture](architecture.md) · [Database](database.md)
 
-Phases 1–3C are research. Phase 4 is next. Advance on evidence. Keep every integration disabled by default and require a free path for testing, operation and recovery.
+Phases 1–3C are research. [Phase 4 database work](phase-4.md) passed CI and hosted verification. Source permission remains open in parallel. Phase 5 is next. Advance on evidence. Keep every integration disabled by default and require a free path for testing, operation and recovery.
 
 ## 4 · Foundation and source permission
 
