@@ -1,5 +1,7 @@
 # Hire
 
+[Open the synthetic dashboard](https://hire-five-eta.vercel.app) · Vercel Hobby
+
 Hire helps candidates discover Indian public-sector vacancies and apply through official recruitment channels.
 
 **Status** — [Phase 4](docs/phase-4.md) is installed on Supabase Free in Mumbai. Catalogue tests pass on GitHub Actions. The [Phase 5 dashboard](docs/phase-5.md) uses synthetic vacancies and simulated applications. Live monitoring is disabled pending verified source permissions.
