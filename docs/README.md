@@ -4,7 +4,7 @@
 
 ## Current baseline
 
-[Phase 4](phase-4.md) is installed on Supabase Free. Next is the [Phase 5 synthetic dashboard](roadmap.md). The hosted experiments do not constitute a production service. Zero of 20 research targets have verified free automated publication rights in the recorded studies. All remain disabled. Recheck permissions and quotas before activation.
+[Phase 4](phase-4.md) is installed on Supabase Free. The [Phase 5 dashboard](phase-5.md) uses isolated fictional listings. The hosted experiments do not constitute a production service. Zero of 20 research targets have verified free automated publication rights in the recorded studies. All remain disabled. Recheck permissions and quotas before activation.
 
 | Decision | Reference |
 | --- | --- |
@@ -26,6 +26,7 @@ Candidates can browse all active vacancies or use several saved searches. They c
 | [Phase 3B](phase-3b.md) | [Source registry](../data/source-registry.json) covering 20 targets. Robots responses are technical evidence only. |
 | [Phase 3C](phase-3c.md) | [Alternative channels](../data/phase-3c.json) and remaining permission gaps. |
 | [Phase 4](phase-4.md) | Catalogue migration, CI results and hosted access checks. |
+| [Phase 5](phase-5.md) | Dashboard behavior, tests and Vercel deployment settings. |
 
 ## Repository practices
 
