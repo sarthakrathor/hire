@@ -26,7 +26,7 @@ Candidates can browse all active vacancies or use several saved searches. They c
 | [Phase 3B](phase-3b.md) | [Source registry](../data/source-registry.json) covering 20 targets. Robots responses are technical evidence only. |
 | [Phase 3C](phase-3c.md) | [Alternative channels](../data/phase-3c.json) and remaining permission gaps. |
 | [Phase 4](phase-4.md) | Catalogue migration, CI results and hosted access checks. |
-| [Phase 5](phase-5.md) | Dashboard behavior, tests and Vercel deployment settings. |
+| [Phase 5](phase-5.md) | [Open the synthetic dashboard](https://hire-five-eta.vercel.app) · Live checks and Vercel settings. |
 
 ## Repository practices
 
