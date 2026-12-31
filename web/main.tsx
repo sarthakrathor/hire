@@ -1,4 +1,4 @@
-import {useState,useEffect,useRef} from 'react'
+import React, {useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Search,MapPin,BriefcaseBusiness,Clock3,SlidersHorizontal,ArrowUpRight,ChevronRight,X,Layers,Orbit,Waves,TrainFront,Zap,ChartColumn,GraduationCap} from 'lucide-react'
 import {jobs,today,date} from './jobs'
