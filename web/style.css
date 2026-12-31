@@ -90,3 +90,13 @@ select{padding:8px 4px;font-size:13px}
 .right{flex:none}
 button:disabled{opacity:.65;cursor:wait}
 @media(max-width:500px){nav{gap:8px}.authButton{padding:8px}nav small{font-size:11px}}
+
+.inbox{margin:0 0 18px;border:1px solid #cfe1df;background:#fff;padding:10px 16px;border-radius:12px}
+.inbox .row,.bell,.switches,.switches label,.message strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.inbox p,.message{font-size:14px;margin:10px 0}
+.switches label{padding:6px 12px;border-radius:8px;background:#eff7f6;overflow-wrap:anywhere;max-width:100%;display:block}
+.switches input{width:auto;accent-color:#007362;margin-right:7px}
+.message{display:block;border-top:1px solid #e2e7ea;padding-top:12px;overflow-wrap:anywhere;color:#496071}
+.message strong{color:#016856;margin-bottom:4px}
+.message:hover strong{text-decoration:underline}
+.inbox .action{margin:10px 0}
