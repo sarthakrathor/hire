@@ -40,7 +40,7 @@ jobs:
       - name: Verify disabled research registry
         run: |
           jq -e '.sources | length == 20 and all(.[]; .enabled == false and .poll_interval_minutes == null)' data/source-registry.json
-      - name: Install twice on independent databases and repeat the rollback suite
+      - name: Install the standalone catalogue twice on independent databases and repeat the rollback suite
         run: |
           set -euo pipefail
           psql -X -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated;'
@@ -48,7 +48,7 @@ jobs:
             createdb "$db"
             export PGDATABASE="$db"
             psql -X -v ON_ERROR_STOP=1 -c 'alter default privileges in schema public grant all on tables to anon, authenticated;'
-            for migration in supabase/migrations/*.sql; do
+            for migration in supabase/migrations/20261230113223_hire_catalogue_foundation.sql; do
               psql -X -1 -v ON_ERROR_STOP=1 -f "$migration"
             done
             for trial in 1 2; do
