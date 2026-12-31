@@ -28,6 +28,8 @@ Configure Supabase Auth with a supported free sign-in flow. Verify callback allo
 
 ## 7 · Discovery and alerts
 
+[Phase 7 synthetic implementation](phase-7.md) runs in Postgres with a bounded, on-demand schedule. Database transaction locks replace external leases for this input. HTTP response classification has fixture coverage. Live collection, network retries, lease expiry and latency against publishers remain Phase 8 admission work.
+
 Build disabled source schedules, budget reservations, short workers, versioned writes, outbox recovery and the private inbox. Run bounded synthetic tests first. Exercise 304, 429, timeout, invalid redirects, parser drift, duplicate workers, expired leases, corrections and disconnects. Verify stopped schedules after tests.
 
 **Exit** — One durable alert per owner and event across retries and overlapping profiles. Edits produce no historical flood. A withdrawn post cannot be applied to. Simulated quota exhaustion stops work. Record request volume, bytes, database growth, queue age and p50/p95 times with sample sizes and failures.
