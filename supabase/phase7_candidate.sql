@@ -78,7 +78,7 @@ revoke all on hire_internal.discovery_budget from public,anon,authenticated;
 
 -- A closed transport contract for future adapters. Never follow redirects.
 create function hire_internal.response_action(code int, payload jsonb)
-returns text language sql immutable set search_path='' as $
+returns text language sql immutable set search_path='' as $$
  select case when code=304 then 'unchanged'
   when code=429 then 'rate_limited'
   when code=0 or code between 500 and 599 then 'retry'
@@ -86,7 +86,7 @@ returns text language sql immutable set search_path='' as $
   when code=200 and jsonb_typeof(payload->'items')='array'
     and payload->>'schema'='demo-1' then 'accept'
   else 'quarantine' end
-$;
+$$;
 revoke all on function hire_internal.response_action(int,jsonb) from public,anon,authenticated;
 
 create function hire_internal.matches(p public.search_profiles,j jsonb) returns boolean
@@ -175,7 +175,7 @@ begin
 end $$;
 
 -- Bound the schedule even if a worker fails outside a single request.
-create function hire_internal.run_demo() returns void language plpgsql set search_path='' as $
+create function hire_internal.run_demo() returns void language plpgsql set search_path='' as $$
 begin
  perform pg_advisory_xact_lock(701001);
  if exists(select from public.discovery_runs where status='queued' and started_at < now()-interval '5 minutes')
@@ -186,7 +186,7 @@ begin
    return;
  end if;
  perform hire_internal.discovery_tick();
-end $;
+end $$;
 revoke all on function hire_internal.run_demo() from public,anon,authenticated;
 create function hire_internal.wake_demo() returns trigger
 language plpgsql security definer set search_path='' as $$
