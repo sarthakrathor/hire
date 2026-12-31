@@ -2,9 +2,9 @@ name: Account isolation
 on:
   workflow_dispatch:
   push:
-    paths: ['supabase/migrations/**','supabase/phase7_candidate.sql','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
   pull_request:
-    paths: ['supabase/migrations/**','supabase/phase7_candidate.sql','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
 permissions:
   contents: read
 jobs:
@@ -25,13 +25,15 @@ jobs:
           supabase init
           mkdir -p supabase/migrations
           cp ../supabase/migrations/*.sql supabase/migrations/
-          cp ../supabase/phase7_candidate.sql supabase/migrations/20261231165000_discovery.sql
           supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,imgproxy > /dev/null
           export ANON_KEY="$(supabase status -o env | sed -n 's/^ANON_KEY="\(.*\)"/\1/p')"
           export DB_URL="$(supabase status -o env | sed -n 's/^DB_URL="\(.*\)"/\1/p')"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f ../tests/discovery.sql
           node ../tests/accounts.mjs
+          sizes="select sum(pg_total_relation_size(('public.'||n)::regclass)) from unnest(array['discovery_events','notifications','discovery_runs']) n"
+          echo "Discovery before bytes: $(psql "$DB_URL" -XAtc "$sizes")"
           node ../tests/discovery.mjs
+          echo "Discovery after bytes: $(psql "$DB_URL" -XAtc "$sizes")"
           test "$(psql "$DB_URL" -XAtc "select count(*) from cron.job where jobname='hire-demo-7'")" = 0
           cd ../web
           # Replace the public project settings only in the disposable runner checkout.
@@ -45,3 +47,4 @@ jobs:
           npm run preview -- --host 127.0.0.1 --port 3000 &
           curl --retry 8 --retry-connrefused http://127.0.0.1:3000
           npx playwright test workspace.spec.ts
+          test "$(psql "$DB_URL" -XAtc "select count(*) from cron.job where jobname='hire-demo-7'")" = 0
