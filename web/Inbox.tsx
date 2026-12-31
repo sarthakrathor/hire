@@ -14,6 +14,7 @@ export default function Inbox({owner,profiles,refresh,publish}:Props){
   const [events,setEvents]=useState<Event[]>([])
   const [open,toggle]=useState(false)
   const [ready,loaded]=useState(false)
+  const [pending,optimistic]=useState<string|null>(null)
   const [busy,lock]=useState(false)
   const [error,warn]=useState('')
   const seq=useRef(0)
@@ -59,7 +60,7 @@ export default function Inbox({owner,profiles,refresh,publish}:Props){
       if(res.error)throw Error()
       await sync()
     }catch{warn('Could not save. Refresh and try again.')}
-    finally{lock(false)}
+    finally{optimistic(null);lock(false)}
   }
   const unread=notes.filter(n=>!n.is_read).length
   const mark=(id?:number)=>change(()=>{
@@ -78,9 +79,10 @@ export default function Inbox({owner,profiles,refresh,publish}:Props){
       <p>Private in-app alerts for saved searches. Pick the profiles to notify before running the demo.</p>
       <div className="switches">
         {profiles.map(p=><label key={p.id}>
-          <input type="checkbox" checked={p.alerts_enabled} disabled={busy} onChange={()=>change(async()=>{
+          <input type="checkbox" checked={pending===p.id?!p.alerts_enabled:p.alerts_enabled} disabled={busy} onChange={()=>change(async()=>{
+            optimistic(p.id)
             const result=await table().update({alerts_enabled:!p.alerts_enabled}).eq('id',p.id)
-            if(!result.error)await refresh()
+            if(!result.error){await refresh();optimistic(null)}
             return result
           })}/>{p.name}
         </label>)}
