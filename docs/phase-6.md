@@ -33,6 +33,8 @@ The production Site URL is https://hire-five-eta.vercel.app with no additional w
 
 [Dashboard tests](https://github.com/sarthakrathor/hire/actions/runs/52999349974) passed. The live site showed 12 guest listings, the email form and one result for Data Engineer after closing the form. Hosted inspection confirmed the exact migration, profile RLS, denied guest reads, private bucket configuration and production callback. No personal email was sent during the live smoke test.
 
+[End-to-end account test](https://github.com/sarthakrathor/hire/actions/runs/52999480453) passed with a disposable Supabase mailbox and a 390 px Chromium viewport. It followed the email callback, created SE, FDE and DE, reloaded the workspace, verified combined results, selected SE, uploaded and downloaded a synthetic PDF, removed the file and profile, and signed out. This verifies the application flow independently of hosted email deliverability. Run [Account isolation](../.github/workflows/accounts.yml) to repeat the API and browser checks.
+
 ## Operations
 
 The internal membership table intentionally has RLS and no client policy. Supabase also flagged the owner policy for query planning despite scalar subqueries around Auth calls. Recheck with realistic plans before expansion. The pre-existing pg_net warning remains under review. Keep scheduled discovery off.
