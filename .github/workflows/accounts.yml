@@ -2,9 +2,9 @@ name: Account isolation
 on:
   workflow_dispatch:
   push:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','supabase/phase7_candidate.sql','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
   pull_request:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','supabase/phase7_candidate.sql','web/Inbox.tsx','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
 permissions:
   contents: read
 jobs:
@@ -26,7 +26,7 @@ jobs:
           mkdir -p supabase/migrations
           cp ../supabase/migrations/*.sql supabase/migrations/
           cp ../supabase/phase7_candidate.sql supabase/migrations/20261231165000_discovery.sql
-          supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime,imgproxy > /dev/null
+          supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,imgproxy > /dev/null
           export ANON_KEY="$(supabase status -o env | sed -n 's/^ANON_KEY="\(.*\)"/\1/p')"
           export DB_URL="$(supabase status -o env | sed -n 's/^DB_URL="\(.*\)"/\1/p')"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f ../tests/discovery.sql
