@@ -21,6 +21,7 @@ for(const width of [390,1366]){
     await expect(cards).toHaveCount(12)
     await page.getByLabel('Application mode').selectOption('Walk-in')
     await cards.first().click()
+    await expect(page.getByText('Walk-in date')).toBeVisible()
     await expect(page.getByText('Preview application')).toHaveCount(0)
     await page.keyboard.press('Escape')
     await page.getByText('Clear all').click()
