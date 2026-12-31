@@ -1,0 +1,29 @@
+{
+  "reviewed_utc": "2026-12-31",
+  "registry_source": "ISRO",
+  "publisher": "North Eastern Space Applications Centre (NESAC)",
+  "notice": "NESAC/RMT-TEMP/WI-03/2026",
+  "issued_on": "2026-12-15",
+  "official_index": "https://www.isro.gov.in/ViewAllOpportunities.html",
+  "official_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/AdvertisementNESAC_15122026.pdf",
+  "amendments_page": "https://nesac.gov.in/career/",
+  "amendments_verified": false,
+  "reference_mode": "manual_link_only",
+  "tentative_reporting_ist": [
+    "2027-01-06T08:30:00+05:30",
+    "2027-01-07T08:30:00+05:30",
+    "2027-01-08T08:30:00+05:30"
+  ],
+  "retire_at": "2027-01-08T08:30:00+05:30",
+  "retirement_basis": "Last tentative reporting time, not a common application deadline",
+  "policy": "https://www.isro.gov.in/Website_Policy.html",
+  "provider_policy": "https://supabase.com/aup",
+  "automated_access_verified": false,
+  "automated_distribution_verified": false,
+  "approved_interval_seconds": null,
+  "trial_started_at": null,
+  "external_requests_from_hire": 0,
+  "latency_seconds": null,
+  "recall": null,
+  "alerts_enabled": false
+}
