@@ -2,9 +2,9 @@ name: Account isolation
 on:
   workflow_dispatch:
   push:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
   pull_request:
-    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
+    paths: ['supabase/migrations/**','tests/accounts.mjs','tests/discovery.sql','tests/discovery.mjs','tests/workspace.spec.ts','web/account.ts','web/Panel.tsx','web/main.tsx','.github/workflows/accounts.yml']
 permissions:
   contents: read
 jobs:
@@ -25,9 +25,14 @@ jobs:
           supabase init
           mkdir -p supabase/migrations
           cp ../supabase/migrations/*.sql supabase/migrations/
+          cp ../supabase/phase7_candidate.sql supabase/migrations/20261231165000_discovery.sql
           supabase start -x studio,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime,imgproxy > /dev/null
           export ANON_KEY="$(supabase status -o env | sed -n 's/^ANON_KEY="\(.*\)"/\1/p')"
+          export DB_URL="$(supabase status -o env | sed -n 's/^DB_URL="\(.*\)"/\1/p')"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f ../tests/discovery.sql
           node ../tests/accounts.mjs
+          node ../tests/discovery.mjs
+          test "$(psql "$DB_URL" -XAtc "select count(*) from cron.job where jobname='hire-demo-7'")" = 0
           cd ../web
           # Replace the public project settings only in the disposable runner checkout.
           sed -i -E "s|https://[a-z]+.supabase.co|http://127.0.0.1:54321|g; s|sb_publishable_[a-zA-Z0-9_-]+|$ANON_KEY|g" account.ts
