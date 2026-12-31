@@ -2,7 +2,7 @@
 
 Hire helps candidates discover Indian public-sector vacancies and apply through official recruitment channels.
 
-**Status** — Feasibility studies through Phase 3C are complete. Production design is documented. The next milestone is a synthetic catalogue with tested access policies. Live monitoring is disabled pending verified source permissions.
+**Status** — [Phase 4](docs/phase-4.md) is installed on Supabase Free in Mumbai. Catalogue tests pass on GitHub Actions. Next is a synthetic dashboard. Live monitoring is disabled pending verified source permissions.
 
 [Documentation and research](docs/README.md) · [Architecture](docs/architecture.md) · [Database design](docs/database.md) · [Implementation plan](docs/roadmap.md)
 
