@@ -37,6 +37,8 @@ Vercel handles the personal UI only. Its [fair use rules](https://vercel.com/doc
 
 ## Candidate experience
 
+For deployed behavior, see [Phase 6](phase-6.md). Email links are limited to project team members. The beta has private one-per-profile PDFs and synthetic job matching. The remaining design describes the production target.
+
 - **Explore:** Show every active published post by default, including manually reviewed entries with missing optional facts. Allow text, employer, sector, location, degree, discipline, experience, pay, mode, GATE, freshness and deadline filters. Include unknown values explicitly. Sort by discovery, publication or cutoff. Save the current filters as a new profile.
 - **My matches:** One click runs any profile. All profiles combines results by post and lists matching profile names. Each profile owns its filter values, relevant experience, skills, optional CV selection and alert switch. Pause stops alerts. Editing a profile recalculates results immediately without replaying historical alerts.
 - **Eligibility:** Evaluate explicit requirements with three outcomes (appears eligible, requires verification, explicit conflict). Missing degree equivalence, conditional exceptions or unknown cutoffs require review. Display the relevant source text reference. Hard exclusions apply only to supported conflicts, preferences affect rank. A CV is optional private storage at launch. Matching uses user-confirmed structured inputs.
