@@ -8,6 +8,31 @@ import {db,callback,match,table,Profile} from './account'
 import type {User} from '@supabase/supabase-js'
 import Panel from './Panel'
 
+// Editorial links only. Never mix these with simulated applications or alerts.
+function OfficialReference(){
+  const [instant,setInstant]=useState(Date.now)
+  const start=Date.parse('2026-12-31T17:36:00Z')
+  const retirement=Date.parse('2027-01-08T08:30:00+05:30')
+  useEffect(()=>{
+    const refresh=()=>setInstant(Date.now())
+    const next=instant<start?start:retirement
+    const timer=next>instant?setTimeout(refresh,Math.min(next-instant,2147483647)):undefined
+    window.addEventListener('focus',refresh)
+    return ()=>{clearTimeout(timer);window.removeEventListener('focus',refresh)}
+  },[instant])
+  if(instant<start||instant>=retirement)return null
+  return <section className="official" aria-label="Official recruitment reference">
+    <small>Official link · Manual review</small>
+    <h2>NESAC walk-in interviews · Umiam, Meghalaya</h2>
+    <p>6–8 January 2027, tentative. Reporting at 8:30 am IST. Each post has its own date.</p>
+    <p>Source · NESAC via ISRO, checked 31 Dec 2026. Amendments could not be confirmed. Check NESAC before travelling.</p>
+    <div>
+      <a href="https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/AdvertisementNESAC_15122026.pdf" target="_blank" rel="noopener noreferrer">Read ISRO-hosted notice (PDF) ↗</a>
+      <a href="https://nesac.gov.in/career/" target="_blank" rel="noopener noreferrer">Check NESAC updates ↗</a>
+    </div>
+  </section>
+}
+
 function Session({notice}:{notice:string}){
   const [user,change]=useState<User|null>(null)
   useEffect(()=>{
@@ -85,11 +110,13 @@ function App({user,notice}:{user:User|null,notice:string}){
   const reset=()=>select()
   const close=()=>{history.replaceState(null,'',location.pathname);route('')}
   return <>
-    <header><nav><b><Layers size={27}/>hire</b><strong>Explore jobs</strong><small>Synthetic demo</small>
+    <header><nav><b><Layers size={27}/>hire</b><strong>Explore jobs</strong><small>Personal beta</small>
       <button className="authButton" onClick={()=>show(true)}>{user?'My account':'Sign in'}</button></nav></header>
     <main>
       <div className="intro"><h1>Explore opportunities</h1>
-      <p>Public sector jobs across India · Fictional listings for testing only</p></div>
+      <p>Public sector jobs across India</p></div>
+      <OfficialReference/>
+      <h2 className="demoHeading">Demo search · Fictional listings and alerts</h2>
       {problem&&<p role="alert">{problem}</p>}
       {user&&<div className="profiles">
         <button aria-pressed={!mode} onClick={reset}>Explore</button>
