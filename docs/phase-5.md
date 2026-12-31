@@ -15,3 +15,7 @@ The demo counts calendar days in India and keeps jobs visible through the final 
 Run the [Dashboard workflow](../.github/workflows/dashboard.yml) on a standard public GitHub runner. It uses Node 22, installs packages, type-checks, builds and tests the preview with Chromium at 390 and 1366 pixels. Top-level versions are pinned. Transitive dependencies can change until a lockfile is committed.
 
 For a personal [Hobby deployment](https://vercel.com/docs/plans/hobby), import sarthakrathor/hire, branch main, root directory web, framework Vite, build command npm run build and output dist. Use the included vercel.app domain. No environment variables, paid integrations or database connection are needed. Confirm the synthetic banner, search, details and blocked withdrawal link after deployment. Revert the failing web change and redeploy a tested revision if needed.
+
+## Verification
+
+[GitHub Actions run 52996556950](https://github.com/sarthakrathor/hire/actions/runs/52996556950) passed the production build and both Chromium scenarios. Earlier tests caught a missing React runtime import and a race in the walk-in dialog test. Both were corrected. Deployment awaits Vercel sign-in and Hobby workspace verification.
