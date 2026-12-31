@@ -71,3 +71,22 @@ select{padding:8px 4px;font-size:13px}
 .intro{margin-top:20px}
 .layout{margin-top:16px}
 }
+.authButton,.profiles .save{background:#076657;color:white;border-radius:9px;padding:9px 15px}
+.profiles{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.profiles button{background:white;border:1px solid #d3e1df;padding:8px 13px;border-radius:20px;overflow-wrap:anywhere;max-width:100%}
+.profiles [aria-pressed=true]{background:#d9f4ed;border-color:#0b7969}
+.profiles .save{margin-left:auto}
+.account fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}
+.account span,.reason,.account p{overflow-wrap:anywhere}
+.account input{display:block;border:1px solid #c9d6df;border-radius:8px;padding:10px;margin:5px 0 14px}
+.account input:focus{outline:2px solid #107966}
+.account .action{width:100%}
+.account label{font-size:14px;font-weight:600}
+.account p{font-size:14px}
+.account [role=status]{margin:12px 0 0;color:#075747}
+.account .summary,.reason{background:#e8f7f3;color:#07574f;border-radius:6px;padding:6px 10px}
+.reason{font-size:13px;margin:10px 0 0}
+.body{min-width:0}
+.right{flex:none}
+button:disabled{opacity:.65;cursor:wait}
+@media(max-width:500px){nav{gap:8px}.authButton{padding:8px}nav small{font-size:11px}}
