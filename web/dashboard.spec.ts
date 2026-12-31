@@ -31,3 +31,13 @@ for(const width of [390,1366]){
     await expect(page.getByText('This opportunity is no longer available.')).toBeVisible()
   })
 }
+test('Guest sign-in and invalid callback stay private',async({page})=>{
+  await page.goto('http://localhost:4173/?error=access_denied')
+  await expect(page.getByRole('alert')).toContainText('could not be verified')
+  await expect(page).toHaveURL('http://localhost:4173/')
+  await page.getByRole('button',{name:'Sign in'}).click()
+  await expect(page.getByLabel('Email address')).toBeVisible()
+  await expect(page.getByText('Private CV')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.card')).toHaveCount(12)
+})
