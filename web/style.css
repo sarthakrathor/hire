@@ -100,3 +100,10 @@ button:disabled{opacity:.65;cursor:wait}
 .message strong{color:#016856;margin-bottom:4px}
 .message:hover strong{text-decoration:underline}
 .inbox .action{margin:10px 0}
+
+.official{border:1px solid #b4d8d0;border-left:4px solid #087464;background:white;border-radius:12px;padding:18px 20px;margin:0 0 24px}
+.official h2{margin:9px 0 4px}
+.official p{font-size:14px;margin:4px 0}
+.official div{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:12px}
+.official a{font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.demoHeading{margin-bottom:12px}
